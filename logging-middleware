@@ -1,0 +1,26 @@
+require("dotenv").config();
+const axios = require("axios");
+
+async function testAPI() {
+  try {
+    const response = await axios.get(
+      "http://4.224.186.213/evaluation-service/notifications",
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.TOKEN}`
+        }
+      }
+    );
+
+response.data.notifications.forEach((notification) => {
+  console.log(
+    `${notification.Type} | ${notification.Message} | ${notification.Timestamp}`
+  );
+});
+  } catch (error) {
+    console.log("Status:", error.response?.status);
+    console.log("Data:", error.response?.data);
+  }
+}
+
+testAPI();
